@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import {createClient} from "@supabase/supabase-js";
 import {Search,RefreshCw,Package,Plus,Boxes,AlertTriangle,ShoppingCart,IndianRupee,Printer,Minus,Trash2,Mail,LockKeyhole,Eye,EyeOff,ArrowRight,Check,CalendarDays,Receipt,BarChart3,ShieldCheck,MonitorSmart,Headphones} from "lucide-react";
 import "./styles.css";
+import MarketingPage from "./MarketingPage";
 const SUPABASE_URL="https://izqeunbudrfizzamslqs.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_ErxcEv-eqgwsKGqJNCeW0g_oU6OQCUK";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -107,7 +108,10 @@ return <div className="app"><aside><div className="brand"><div className="logo">
 </main></div>};
 function Root(){
  const [user,setUser]=useState<any>(null); const [checking,setChecking]=useState(true);
+ const [path,setPath]=useState(window.location.pathname);
+ useEffect(()=>{const onPop=()=>setPath(window.location.pathname);window.addEventListener("popstate",onPop);return()=>window.removeEventListener("popstate",onPop)},[]);
  useEffect(()=>{supabase.auth.getUser().then(({data})=>{setUser(data.user);setChecking(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>subscription.unsubscribe()},[]);
+ if(path!=="/app" && path!=="/app/")return <MarketingPage/>;
  if(checking)return <div className="authPage"><div className="authCard"><div className="authLogo">G</div><h2>Loading GLAM360…</h2></div></div>;
  return user?<App user={user}/>:<AuthScreen onSignedIn={setUser}/>;
 }
